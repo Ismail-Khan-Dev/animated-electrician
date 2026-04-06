@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 14% 4%;
+    --foreground: 230 40% 97%;
+    --card: 220 14% 6%;
+    --card-foreground: 230 40% 97%;
+    --popover: 220 14% 6%;
+    --popover-foreground: 230 40% 97%;
+    --primary: 42 52% 54%;
+    --primary-foreground: 220 14% 4%;
+    --secondary: 220 10% 12%;
+    --secondary-foreground: 230 40% 97%;
+    --muted: 220 10% 16%;
+    --muted-foreground: 225 10% 72%;
+    --accent: 42 52% 54%;
+    --accent-foreground: 220 14% 4%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 10% 18%;
+    --input: 220 10% 18%;
+    --ring: 42 52% 54%;
+    --radius: 0.5rem;
+    
+    --gold: #C9A04C;
+    --gold-dark: #A6833D;
+    --dark-bg: #0B0C0F;
+    --dark-panel: #12141A;
+    --ivory: #F4F1EA;
+    --text-primary: #F6F7FB;
+    --text-secondary: #B9BDC7;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+  
+  body {
+    @apply bg-[#0B0C0F] text-[#F6F7FB] antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Sora', sans-serif;
+  }
+  
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-accent {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  
+  .text-gold {
+    color: var(--gold);
+  }
+  
+  .bg-gold {
+    background-color: var(--gold);
+  }
+  
+  .border-gold {
+    border-color: var(--gold);
+  }
+  
+  .diagonal-panel-left {
+    clip-path: polygon(0 0, 62% 0, 42% 100%, 0 100%);
+  }
+  
+  .diagonal-panel-right {
+    clip-path: polygon(58% 0, 100% 0, 100% 100%, 38% 100%);
+  }
+  
+  .grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+  
+  .corner-bracket::before,
+  .corner-bracket::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--gold);
+  }
+  
+  .corner-bracket::before {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+  }
+  
+  .corner-bracket::after {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-gold text-[#0B0C0F] font-semibold text-sm tracking-wide uppercase transition-all duration-300;
+  }
+  
+  .btn-primary:hover {
+    @apply transform -translate-y-0.5;
+    box-shadow: 0 8px 24px rgba(201, 160, 76, 0.3);
+  }
+  
+  .btn-outline {
+    @apply px-6 py-3 border-2 border-gold text-gold font-semibold text-sm tracking-wide uppercase transition-all duration-300 bg-transparent;
+  }
+  
+  .btn-outline:hover {
+    @apply bg-gold text-[#0B0C0F] transform -translate-y-0.5;
+  }
+  
+  .label-text {
+    @apply font-accent text-xs uppercase tracking-[0.18em] text-gold;
+  }
+  
+  .headline-display {
+    @apply font-display font-bold uppercase tracking-tight leading-[0.92] text-[#F6F7FB];
+    font-size: clamp(44px, 6vw, 84px);
+  }
+  
+  .section-pinned {
+    @apply w-screen h-screen relative overflow-hidden;
+  }
+  
+  .vignette-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 12, 15, 0.7) 0%,
+      rgba(11, 12, 15, 0.4) 50%,
+      rgba(11, 12, 15, 0.7) 100%
+    );
+  }
+}
+
+@layer utilities {
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+}
